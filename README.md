@@ -16,7 +16,7 @@ A small web app for logging your body weight, setting a goal weight, and watchin
 
 - [Next.js 16](https://nextjs.org) (App Router, Server Actions) with React 19 and TypeScript
 - [Auth.js / NextAuth v5](https://authjs.dev) with database sessions
-- [Drizzle ORM](https://orm.drizzle.team) on [Neon](https://neon.tech) serverless Postgres
+- [Drizzle ORM](https://orm.drizzle.team) on Postgres, through `node-postgres`
 - [Recharts](https://recharts.org) for the chart and [Tailwind CSS v4](https://tailwindcss.com) for styling
 - [Zod](https://zod.dev) for validating form input
 
@@ -25,7 +25,7 @@ A small web app for logging your body weight, setting a goal weight, and watchin
 ### Prerequisites
 
 - Node.js 20 or later
-- A Postgres database. The app connects with the Neon serverless driver, so a [Neon](https://neon.tech) database is the easiest option.
+- A Postgres database. `docker compose` runs one locally (see [Running with Docker](#running-with-docker)), or use any hosted Postgres such as [Neon](https://neon.tech).
 - OAuth apps for GitHub and/or Google
 
 ### 1. Install dependencies
@@ -76,14 +76,19 @@ Open [http://localhost:3000](http://localhost:3000) and sign in.
 
 ## Running with Docker
 
-The image runs the production build, so the service worker and offline mode work. The app still connects to the database in `DATABASE_URL`. There's no local Postgres container, because the Neon serverless driver can't talk to plain Postgres.
+Compose runs three services:
 
-Set up `.env` or `.env.local` as in step 2. Compose reads both. Then:
+- **`db`:** Postgres 16. Data lives in the `pgdata` volume, so it survives restarts.
+- **`migrate`:** applies pending migrations, then exits.
+- **`app`:** the production build, so the service worker and offline mode work. It starts once the migrations finish.
+
+Put `AUTH_SECRET` and the OAuth credentials in `.env` or `.env.local` as in step 2. Compose reads both. In the containers, `DATABASE_URL` always points at the `db` service, whatever the env files say. Then:
 
 ```bash
-docker compose run --rm migrate   # apply pending migrations
-docker compose up -d --build      # build and start on http://localhost:3000
+docker compose up -d --build      # start on http://localhost:3000
 ```
+
+To run `npm run dev`, `drizzle-kit` or Drizzle Studio from the host against the same database, use `DATABASE_URL="postgresql://weightsnap:weightsnap@localhost:5433/weightsnap"`. The database is published on port 5433, so it doesn't clash with another Postgres on 5432. Set `WEIGHTSNAP_DB_PORT` to change it. `docker compose down -v` deletes the database volume.
 
 To serve on another port, set `WEIGHTSNAP_PORT`, for example `WEIGHTSNAP_PORT=3005 docker compose up -d`. If you change the port, add the matching callback URLs to your OAuth apps. Otherwise sign-in fails.
 

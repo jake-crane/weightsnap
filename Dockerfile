@@ -8,7 +8,7 @@ FROM base AS deps
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-# Applies pending migrations. Used by the `migrate` service in docker-compose.yml.
+# Applies pending migrations. docker-compose.yml runs it before the app starts.
 FROM deps AS migrate
 COPY drizzle.config.ts ./
 COPY drizzle ./drizzle
@@ -18,10 +18,7 @@ CMD ["node_modules/.bin/drizzle-kit", "migrate"]
 FROM deps AS builder
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# src/db/index.ts calls neon() on import, which throws without a connection
-# string. The build never connects, so a placeholder is enough; it stays in this
-# stage and the real value comes from the environment at runtime.
-RUN DATABASE_URL="postgresql://build:build@localhost/build" npm run build
+RUN npm run build
 
 # The standalone server holds only the files the app needs at runtime.
 FROM base AS runner

@@ -1,4 +1,46 @@
+x-env-files: &env-files
+  # OAuth credentials and AUTH_SECRET. Either file may be missing.
+  - path: .env
+    required: false
+  - path: .env.local
+    required: false
+
+x-database-url: &database-url postgresql://weightsnap:weightsnap@db:5432/weightsnap
+
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: weightsnap-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: weightsnap
+      POSTGRES_PASSWORD: weightsnap
+      POSTGRES_DB: weightsnap
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Published so `npm run dev` and drizzle-kit can reach it from the host.
+      # 5433 avoids clashing with another Postgres on 5432.
+      - "${WEIGHTSNAP_DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weightsnap -d weightsnap"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Applies pending migrations, then exits. The app waits for it.
+  migrate:
+    build:
+      context: .
+      target: migrate
+    image: weightsnap-migrate:latest
+    env_file: *env-files
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+
   app:
     build:
       context: .
@@ -8,24 +50,15 @@ services:
     restart: unless-stopped
     ports:
       - "${WEIGHTSNAP_PORT:-3000}:3000"
-    env_file:
-      - path: .env
-        required: false
-      - path: .env.local
-        required: false
+    env_file: *env-files
     environment:
+      # The local database, whatever DATABASE_URL says in the env files.
+      DATABASE_URL: *database-url
       # next start needs this to accept sign-ins on a host it wasn't told about.
       AUTH_TRUST_HOST: "true"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
-  # Run with: docker compose run --rm migrate
-  migrate:
-    build:
-      context: .
-      target: migrate
-    image: weightsnap-migrate:latest
-    profiles: ["migrate"]
-    env_file:
-      - path: .env
-        required: false
-      - path: .env.local
-        required: false
+volumes:
+  pgdata:
