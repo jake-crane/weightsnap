@@ -74,6 +74,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) and sign in.
 
+## Running with Docker
+
+The image runs the production build, so the service worker and offline mode work. The app still connects to the database in `DATABASE_URL`. There's no local Postgres container, because the Neon serverless driver can't talk to plain Postgres.
+
+Set up `.env` or `.env.local` as in step 2. Compose reads both. Then:
+
+```bash
+docker compose run --rm migrate   # apply pending migrations
+docker compose up -d --build      # build and start on http://localhost:3000
+```
+
+To serve on another port, set `WEIGHTSNAP_PORT`, for example `WEIGHTSNAP_PORT=3005 docker compose up -d`. If you change the port, add the matching callback URLs to your OAuth apps. Otherwise sign-in fails.
+
 ## Scripts
 
 | Command | What it does |
