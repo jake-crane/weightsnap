@@ -90,7 +90,7 @@ docker compose up -d --build      # start on http://localhost:3000
 
 To run `npm run dev`, `drizzle-kit` or Drizzle Studio from the host against the same database, use `DATABASE_URL="postgresql://weightsnap:weightsnap@localhost:5433/weightsnap"`. The database is published on port 5433, so it doesn't clash with another Postgres on 5432. Set `WEIGHTSNAP_DB_PORT` to change it. `docker compose down -v` deletes the database volume.
 
-To serve on another port, set `WEIGHTSNAP_PORT`, for example `WEIGHTSNAP_PORT=3005 docker compose up -d`. Sign-in sends OAuth providers back to `http://localhost:<port>`. If you change the port, add the matching callback URLs to your OAuth apps. Otherwise sign-in fails. To serve on another address, such as a LAN IP, set `AUTH_URL` to it, for example `AUTH_URL=http://192.168.1.10:3000`.
+To serve on another port, set `WEIGHTSNAP_PORT`, for example `WEIGHTSNAP_PORT=3005 docker compose up -d`. Sign-in sends OAuth providers back to `http://localhost:<port>`. If you change the port, add the matching callback URLs to your OAuth apps. Otherwise sign-in fails. To serve on another address, such as a domain behind a reverse proxy, set `WEIGHTSNAP_URL` to it, for example `WEIGHTSNAP_URL=https://weightsnap.example.com`. Compose reads `WEIGHTSNAP_PORT` and `WEIGHTSNAP_URL` from the shell or from `.env`.
 
 ## Scripts
 
