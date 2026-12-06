@@ -56,6 +56,10 @@ services:
       DATABASE_URL: *database-url
       # next start needs this to accept sign-ins on a host it wasn't told about.
       AUTH_TRUST_HOST: "true"
+      # The URL sign-in redirects back to. Without it, Auth.js uses the
+      # container's own address (http://0.0.0.0:3000), which OAuth rejects.
+      # Set AUTH_URL to override, e.g. when serving on a LAN address.
+      AUTH_URL: ${AUTH_URL:-http://localhost:${WEIGHTSNAP_PORT:-3000}}
     depends_on:
       migrate:
         condition: service_completed_successfully
