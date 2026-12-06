@@ -25,7 +25,7 @@ A small web app for logging your body weight, setting a goal weight, and watchin
 ### Prerequisites
 
 - Node.js 20 or later
-- A Postgres database. `docker compose` runs one locally (see [Running with Docker](#running-with-docker)), or use any hosted Postgres such as [Neon](https://neon.tech).
+- A Postgres database. `docker compose` runs one locally (see [Running with Docker](#running-with-docker)), or use any other Postgres.
 - OAuth apps for GitHub and/or Google
 
 ### 1. Install dependencies

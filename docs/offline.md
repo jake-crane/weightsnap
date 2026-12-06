@@ -2,8 +2,8 @@
 
 How WeightSnap behaves when the server is slow to wake up or there's no
 connection. WeightSnap is installed on phones as a Home Screen web app (PWA).
-It runs on Vercel with a Neon database, and both can take a few seconds to
-respond after being idle. Both cases need to feel fast and honest.
+Its server can take a few seconds to respond after being idle. Both cases
+need to feel fast and honest.
 
 The code lives in:
 
