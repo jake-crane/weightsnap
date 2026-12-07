@@ -1,0 +1,105 @@
+.page {
+  --housing: #2a78d6;
+  --dial-face: #ffffff;
+  --dial-ink: #14263d;
+  --dial-needle: #e5322d;
+  --copy: #4a5b70;
+  --button: #14263d;
+  --button-hover: #24405f;
+  --button-text: #ffffff;
+
+  --dial-top: clamp(72px, 30svh - 56px, 260px);
+  --dial-radius: clamp(600px, 62vw, 1200px);
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--housing);
+  color: var(--dial-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --housing: #163f73;
+    --dial-face: #0d1622;
+    --dial-ink: #e6edf6;
+    --dial-needle: #ff5a4f;
+    --copy: #a3b3c7;
+    --button: #e6edf6;
+    --button-hover: #ffffff;
+    --button-text: #14263d;
+  }
+}
+
+/* Starts below the dial's numerals, which scale with its radius. */
+.content {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  margin-top: calc(var(--dial-top) + var(--dial-radius) * 0.13);
+  padding: clamp(2rem, 7svh, 4.5rem) 1.5rem 2rem;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.75rem, 2.2rem + 2vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.tagline {
+  margin-top: 0.75rem;
+  color: var(--copy);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.providers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 19rem;
+  margin: 2.25rem auto 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--button-hover);
+}
+
+.button:focus-visible {
+  outline: 3px solid #2a78d6;
+  outline-offset: 3px;
+}
+
+.button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.hint {
+  margin-top: 1.25rem;
+  color: var(--copy);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}

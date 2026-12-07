@@ -1,5 +1,20 @@
+import type { Viewport } from "next";
+import { Jost } from "next/font/google";
 import { redirect } from "next/navigation";
 import { auth, signIn } from "@/auth";
+import { GitHubLogo, GoogleLogo } from "@/components/provider-logos";
+import { ScaleDial } from "@/components/scale-dial";
+import styles from "./page.module.css";
+
+const jost = Jost({ subsets: ["latin"] });
+
+// Match --housing in page.module.css, which runs to the top of the screen.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2a78d6" },
+    { media: "(prefers-color-scheme: dark)", color: "#163f73" },
+  ],
+};
 
 export default async function Home() {
   const session = await auth();
@@ -8,41 +23,39 @@ export default async function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-8 px-4">
-      <div className="text-center">
-        <h1 className="text-3xl font-semibold tracking-tight">WeightSnap</h1>
-        <p className="mt-2 text-sm text-neutral-500">
-          Log your weight, watch the trend.
+    <main className={`${jost.className} ${styles.page}`}>
+      <ScaleDial />
+      <div className={styles.content}>
+        <h1 className={styles.title}>WeightSnap</h1>
+        <p className={styles.tagline}>Log your weight, watch the trend.</p>
+        <div className={styles.providers}>
+          <form
+            action={async () => {
+              "use server";
+              await signIn("github", { redirectTo: "/dashboard" });
+            }}
+          >
+            <button type="submit" className={styles.button}>
+              <GitHubLogo />
+              Continue with GitHub
+            </button>
+          </form>
+          <form
+            action={async () => {
+              "use server";
+              await signIn("google", { redirectTo: "/dashboard" });
+            }}
+          >
+            <button type="submit" className={styles.button}>
+              <GoogleLogo />
+              Continue with Google
+            </button>
+          </form>
+        </div>
+        <p className={styles.hint}>
+          Use either one. If they share an email, they open the same account.
         </p>
       </div>
-      <div className="flex w-full max-w-xs flex-col gap-3">
-        <form
-          action={async () => {
-            "use server";
-            await signIn("github", { redirectTo: "/dashboard" });
-          }}
-        >
-          <button
-            type="submit"
-            className="w-full cursor-pointer rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
-          >
-            Continue with GitHub
-          </button>
-        </form>
-        <form
-          action={async () => {
-            "use server";
-            await signIn("google", { redirectTo: "/dashboard" });
-          }}
-        >
-          <button
-            type="submit"
-            className="w-full cursor-pointer rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50"
-          >
-            Continue with Google
-          </button>
-        </form>
-      </div>
-    </div>
+    </main>
   );
 }
