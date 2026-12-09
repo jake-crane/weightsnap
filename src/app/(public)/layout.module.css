@@ -1,0 +1,33 @@
+.theme {
+  --housing: #2874d0; /* White text on it has a contrast of 4.6. */
+  --dial-face: #ffffff;
+  --dial-ink: #14263d;
+  --dial-needle: #e5322d;
+  --copy: #4a5b70;
+  --rule: #d5dde7;
+  --line: #2a78d6;
+  --button: #14263d;
+  --button-hover: #24405f;
+  --button-text: #ffffff;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--dial-face);
+  color: var(--dial-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme {
+    --housing: #163f73;
+    --dial-face: #0d1622;
+    --dial-ink: #e6edf6;
+    --dial-needle: #ff5a4f;
+    --copy: #a3b3c7;
+    --rule: #26364a;
+    --line: #3987e5;
+    --button: #e6edf6;
+    --button-hover: #ffffff;
+    --button-text: #14263d;
+  }
+}

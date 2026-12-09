@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "WeightSnap",
-  description: "Track snapshots of your weight and see your trend over time.",
+  description: "Type in what your scale says and WeightSnap charts it, so you can see where your weight is heading.",
   applicationName: "WeightSnap",
   appleWebApp: {
     capable: true,

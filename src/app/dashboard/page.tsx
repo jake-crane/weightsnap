@@ -15,7 +15,7 @@ import { OfflineBanner } from "@/components/offline-banner";
 export default async function DashboardPage() {
   const session = await auth();
   if (!session?.user?.id) {
-    redirect("/");
+    redirect("/login");
   }
   const userId = session.user.id;
 

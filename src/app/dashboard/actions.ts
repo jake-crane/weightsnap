@@ -65,5 +65,5 @@ export async function setPreferredUnit(unit: Unit) {
 }
 
 export async function signOutUser() {
-  await signOut({ redirectTo: "/" });
+  await signOut({ redirectTo: "/login" });
 }

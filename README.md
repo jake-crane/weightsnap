@@ -109,7 +109,8 @@ To serve on another port, set `WEIGHTSNAP_PORT`, for example `WEIGHTSNAP_PORT=30
 ```
 src/
   app/
-    page.tsx                      Sign-in page
+    (public)/page.tsx             Landing page, with a sample chart to try
+    (public)/login/page.tsx       Sign-in page
     dashboard/page.tsx            Main dashboard (chart, entries, form, goal)
     dashboard/actions.ts          Server Actions for entries, goals, and units
     api/auth/[...nextauth]/       Auth.js route handler
