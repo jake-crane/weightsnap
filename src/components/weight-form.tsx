@@ -14,7 +14,14 @@ function useLocalToday() {
   return useSyncExternalStore(noSubscription, () => localDateString(), () => "");
 }
 
-export function WeightForm({ defaultUnit }: { defaultUnit: Unit }) {
+export function WeightForm({
+  defaultUnit,
+  example,
+}: {
+  defaultUnit: Unit;
+  /** Values to start with, for the landing page. */
+  example?: { weight: string; note: string };
+}) {
   const { online, queueEntry } = useOfflineState();
   const [savedOffline, setSavedOffline] = useState(false);
   const today = useLocalToday();
@@ -46,6 +53,7 @@ export function WeightForm({ defaultUnit }: { defaultUnit: Unit }) {
           max="2000"
           required
           placeholder="Weight"
+          defaultValue={example?.weight ?? ""}
           className="w-full rounded-md border px-3 py-2 text-sm"
           style={{ borderColor: "var(--border)" }}
         />
@@ -70,6 +78,7 @@ export function WeightForm({ defaultUnit }: { defaultUnit: Unit }) {
       <textarea
         name="note"
         placeholder="Note (optional)"
+        defaultValue={example?.note ?? ""}
         rows={2}
         maxLength={500}
         className="rounded-md border px-3 py-2 text-sm"

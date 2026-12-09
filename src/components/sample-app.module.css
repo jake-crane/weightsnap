@@ -1,0 +1,75 @@
+/* Colors come from the (public) layout. */
+.top {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 0;
+}
+
+.top > * {
+  min-width: 0;
+}
+
+/* Looks like the dashboard: its colors, font and layout. */
+.app {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--background);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(8 28 58 / 0.55);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app > * {
+  min-width: 0;
+}
+
+.caption {
+  margin-top: 1rem;
+  color: #ffffff;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 40rem) {
+  .app {
+    grid-template-columns: 1fr 15rem;
+    align-items: center;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .top {
+    grid-template-columns: 5fr 8fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 1.5rem 1.5rem 0;
+  }
+}
+
+/* The dial rises into the blue housing. Its radius stays over half the width,
+   and the height (40vw) lets the numerals run off both sides of the screen
+   before the page below continues the face. */
+.scale {
+  --needle-top: 1.25rem;
+  --dial-top: 4rem;
+  --dial-radius: max(600px, 62vw);
+
+  position: relative;
+  min-height: calc(var(--dial-top) + 40vw);
+  overflow: hidden;
+}
+
+.face {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(var(--dial-top) + var(--dial-radius) * 0.185) 1.5rem 0;
+  text-align: center;
+}

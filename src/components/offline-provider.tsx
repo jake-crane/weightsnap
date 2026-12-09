@@ -49,7 +49,8 @@ type OfflineContextValue = {
   discardPending: (id: string) => void;
 };
 
-const OfflineContext = createContext<OfflineContextValue | null>(null);
+// Exported for the landing page, which runs the form and graph on sample data.
+export const OfflineContext = createContext<OfflineContextValue | null>(null);
 
 // A synced entry normally disappears from the queue once the next server
 // render includes it. If that never happens (say it was deleted from another
